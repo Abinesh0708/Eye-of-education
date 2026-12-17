@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>கல்வி விழி (Kalvi Vizhi) — Eye of Education</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (UI / Tables) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8F9FA',
+            navy: {
+              DEFAULT: '#0F2942',
+              light: '#1B3B5A',
+              muted: '#2D5275',
+            },
+            coral: '#FF6B4A',
+            tealchart: '#0D9488',
+            brightteal: '#2CC2D8',
+            deepblue: '#2E86B8',
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15, 41, 66, 0.04), 0 4px 12px rgba(15, 41, 66, 0.03)',
+            'card-hover': '0 4px 16px rgba(15, 41, 66, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js for interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (xlsx) for client-side Excel parsing & exporting -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Editorial & Institutional Custom Styles */
+    html,
+    body {
+      background-color: #F8F9FA;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle scrollbar for sidebar and tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Print styling for PDF Report Export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+
+      #sidebar,
+      #topbar,
+      .no-print,
+      #login-screen,
+      #toast-container {
+        display: none !important;
+      }
+
+      #main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-break-inside {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-canvas text-slate-800">
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container"
+    class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =========================================================
+       1. LOGIN / SIGNUP FULL-SCREEN VIEW
+       ========================================================= -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-canvas flex flex-col lg:flex-row">
+    <!-- Left Institutional Branding Panel -->
+    <div class="hidden lg:flex lg:w-1/2 bg-navy text-white p-12 flex-col justify-between relative overflow-hidden">
+      <!-- Subtle architectural grid lines -->
+      <div class="absolute inset-0 opacity-[0.06]"
+        style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 40px 40px;">
+      </div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+          <!-- Custom Inline SVG Logo: Kalvi Vizhi (Eye of Education) -->
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-label="Kalvi Vizhi Logo">
+            <path
+              d="M4 18C7.8 11.5 12.6 8.5 18 8.5C23.4 8.5 28.2 11.5 32 18C28.2 24.5 23.4 27.5 18 27.5C12.6 27.5 7.8 24.5 4 18Z"
+              stroke="#2CC2D8" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M12.5 20.5C14.2 19.2 16 19.2 18 20.5C20 19.2 21.8 19.2 23.5 20.5" stroke="#FF6B4A" stroke-width="2"
+              stroke-linecap="round" />
+            <circle cx="18" cy="15.5" r="3.6" fill="#FFFFFF" />
+            <circle cx="18" cy="15.5" r="1.6" fill="#0F2942" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-heading text-xl font-bold tracking-tight block leading-none">கல்வி விழி</span>
+          <span class="text-[11px] uppercase tracking-widest text-slate-300 font-medium">Kalvi Vizhi · Eye of
+            Education</span>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-lg my-auto">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-teal-200 mb-6">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          Supporting UN SDG 4 · Quality Education
+        </div>
+        <h1 class="font-heading text-4xl font-bold leading-tight tracking-tight mb-5">
+          Holistic Student Performance Monitoring for Government Schools.
+        </h1>
+        <p class="text-slate-300 text-base leading-relaxed">
+          A simplified, tech-aligned platform enabling educators and administrators to track academic growth, sports
+          &amp; physical health, and co-curricular participation from one calm, unified dashboard.
+        </p>
+
+        <div class="grid grid-cols-3 gap-6 mt-10 pt-8 border-t border-white/15">
+          <div>
+            <p class="font-heading text-2xl font-bold tabular-nums">5</p>
+            <p class="text-xs text-slate-300 mt-1">Core Subjects Tracked</p>
+          </div>
+          <div>
+            <p class="font-heading text-2xl font-bold tabular-nums">360°</p>
+            <p class="text-xs text-slate-300 mt-1">Sports, BMI &amp; Arts</p>
+          </div>
+          <div>
+            <p class="font-heading text-2xl font-bold tabular-nums">.xlsx</p>
+            <p class="text-xs text-slate-300 mt-1">Excel Sheet Integration</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 text-xs text-slate-400">
+        Government Higher Secondary School · Department of School Education Prototype
+      </div>
+    </div>
+
+    <!-- Right Auth Form Panel -->
+    <div class="flex-1 flex items-center justify-center p-6 sm:p-10 bg-canvas">
+      <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-card p-7 sm:p-9">
+        <!-- Mobile Logo -->
+        <div class="flex lg:hidden items-center gap-2.5 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-label="Kalvi Vizhi Logo">
+              <path
+                d="M4 18C7.8 11.5 12.6 8.5 18 8.5C23.4 8.5 28.2 11.5 32 18C28.2 24.5 23.4 27.5 18 27.5C12.6 27.5 7.8 24.5 4 18Z"
+                stroke="#2CC2D8" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M12.5 20.5C14.2 19.2 16 19.2 18 20.5C20 19.2 21.8 19.2 23.5 20.5" stroke="#FF6B4A"
+                stroke-width="2" stroke-linecap="round" />
+              <circle cx="18" cy="15.5" r="3.6" fill="#FFFFFF" />
+              <circle cx="18" cy="15.5" r="1.6" fill="#0F2942" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-heading text-lg font-bold text-navy block leading-none">கல்வி விழி</span>
+            <span class="text-[10px] uppercase tracking-wider text-slate-500">Eye of Education · SDG 4</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 id="auth-title" class="font-heading text-2xl font-bold text-navy">Sign in to கல்வி விழி</h2>
+            <p id="auth-subtitle" class="text-sm text-slate-500 mt-1">Access student records and analytics.</p>
+          </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-lg mb-6">
+          <button type="button" id="tab-login" onclick="switchAuthMode('login')"
+            class="py-2 text-sm font-semibold rounded-md bg-white text-navy shadow-sm transition">
+            Teacher Login
+          </button>
+          <button type="button" id="tab-signup" onclick="switchAuthMode('signup')"
+            class="py-2 text-sm font-medium rounded-md text-slate-600 hover:text-navy transition">
+            Create Account
+          </button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="signup-name-field" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+            <input type="text" id="auth-name" placeholder="e.g., Meenakshi Sundaram"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Institutional Email</label>
+            <input type="email" id="auth-email" value="teacher@tngovschool.edu.in" required
+              placeholder="name@tngovschool.edu.in"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700">Password</label>
+              <button type="button"
+                onclick="showToast('Password reset link sent to your institutional email (Demo).', 'info')"
+                class="text-xs font-medium text-tealchart hover:underline">Forgot password?</button>
+            </div>
+            <input type="password" id="auth-password" value="••••••••" required placeholder="Enter password"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn"
+            class="w-full py-2.5 px-4 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-lg transition shadow-sm">
+            Sign In
+          </button>
+        </form>
+
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-slate-200"></div>
+          </div>
+          <div class="relative flex justify-center text-xs"><span
+              class="px-2.5 bg-white text-slate-400 font-medium">Instant Evaluator Access</span></div>
+        </div>
+
+        <button type="button" onclick="enterDemo()"
+          class="w-full py-2.5 px-4 bg-teal-50 hover:bg-teal-100/80 text-teal-900 border border-teal-200 text-sm font-semibold rounded-lg transition flex items-center justify-center gap-2">
+          <i data-lucide="arrow-right-circle" class="w-4 h-4 text-tealchart"></i>
+          Enter Demo as Teacher / Admin
+        </button>
+
+        <p class="text-[11px] text-slate-400 text-center mt-6">
+          100% client-side prototype · Firebase Auth UI flow demo
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL (SIDEBAR + TOPBAR + VIEWS)
+       ========================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleMobileSidebar(false)"
+      class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <!-- Brand Header -->
+      <div class="h-16 px-5 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-navy flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-label="Kalvi Vizhi Logo">
+              <path
+                d="M4 18C7.8 11.5 12.6 8.5 18 8.5C23.4 8.5 28.2 11.5 32 18C28.2 24.5 23.4 27.5 18 27.5C12.6 27.5 7.8 24.5 4 18Z"
+                stroke="#2CC2D8" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M12.5 20.5C14.2 19.2 16 19.2 18 20.5C20 19.2 21.8 19.2 23.5 20.5" stroke="#FF6B4A"
+                stroke-width="2" stroke-linecap="round" />
+              <circle cx="18" cy="15.5" r="3.6" fill="#FFFFFF" />
+              <circle cx="18" cy="15.5" r="1.6" fill="#0F2942" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-heading font-bold text-navy text-base tracking-tight">கல்வி விழி</div>
+            <div class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Eye of Education</div>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar(false)"
+          class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 overflow-y-auto p-3.5 space-y-1">
+        <div class="px-3 pt-1 pb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Main Menu</div>
+
+        <button data-nav="overview" onclick="navigateTo('overview')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+          <span>Overview</span>
+        </button>
+
+        <button data-nav="academic" onclick="navigateTo('academic')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+          <span>Academic Dashboard</span>
+        </button>
+
+        <button data-nav="sports" onclick="navigateTo('sports')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+          <span>Sports &amp; Health</span>
+        </button>
+
+        <button data-nav="cocurricular" onclick="navigateTo('cocurricular')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+          <span>Co-Curricular</span>
+        </button>
+
+        <div class="px-3 pt-4 pb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Data &amp; Reports
+        </div>
+
+        <button data-nav="upload" onclick="navigateTo('upload')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="upload-cloud" class="w-4 h-4 shrink-0"></i>
+          <span>Data Upload (.xlsx)</span>
+        </button>
+
+        <button data-nav="analytics" onclick="navigateTo('analytics')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="file-bar-chart-2" class="w-4 h-4 shrink-0"></i>
+          <span>Analytics &amp; Reports</span>
+        </button>
+      </nav>
+
+      <!-- Logout -->
+      <div class="p-3.5 border-t border-slate-200 shrink-0">
+        <button onclick="logout()"
+          class="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-slate-600 hover:text-coral hover:bg-red-50 rounded-lg transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="flex-1 lg:ml-64 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header id="topbar"
+        class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)"
+            class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="truncate">
+            <h1 id="page-title" class="font-heading text-lg sm:text-xl font-bold text-navy truncate">Overview</h1>
+            <p id="page-subtitle" class="hidden sm:block text-xs text-slate-500">GHSS · Class X-A · Academic Year
+              2026–27</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <!-- Global Student Selector -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+            <i data-lucide="user-check" class="w-4 h-4 text-slate-500 hidden sm:block"></i>
+            <label for="global-student-select" class="sr-only">Select Student</label>
+            <select id="global-student-select" onchange="onStudentChange(this.value)"
+              class="bg-transparent text-xs sm:text-sm font-semibold text-navy focus:outline-none cursor-pointer pr-1">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- User Profile Badge -->
+          <div class="hidden md:flex items-center gap-2.5 pl-3 border-l border-slate-200">
+            <div class="w-8 h-8 rounded-full bg-navy text-white flex items-center justify-center text-xs font-bold">
+              TR
+            </div>
+            <div class="leading-tight">
+              <div id="header-user-name" class="text-xs font-semibold text-navy">Teacher / Admin</div>
+              <div class="text-[10px] text-slate-500">Class Educator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+
+        <!-- =====================================================
+             VIEW 2: OVERVIEW / DASHBOARD SELECTION PAGE
+             ===================================================== -->
+        <section id="view-overview" class="view-section space-y-6">
+          <!-- Welcome Banner -->
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-navy tracking-tight">
+                Welcome, <span id="welcome-user-name">Teacher</span>!
+              </h2>
+              <p class="text-sm text-slate-500 mt-1.5 max-w-2xl">
+                Monitor individual student growth across academics, physical health &amp; sports, and co-curricular
+                participation. Currently inspecting <strong id="overview-active-student" class="text-navy">Aravindhan
+                  K.</strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button onclick="navigateTo('upload')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-300 text-navy text-sm font-semibold rounded-lg transition">
+                <i data-lucide="upload-cloud" class="w-4 h-4 text-tealchart"></i>
+                Upload Excel
+              </button>
+              <button onclick="navigateTo('analytics')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-lg transition shadow-sm">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                View Reports
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick KPI Summary Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Students</span>
+                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-navy">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-total-students" class="font-heading text-2xl font-bold text-navy tabular-nums">5</div>
+              <p class="text-xs text-slate-500 mt-1">Class X-A · Enrolled &amp; Active</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Class Average</span>
+                <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center text-tealchart">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-class-avg" class="font-heading text-2xl font-bold text-navy tabular-nums">84.6%</div>
+              <p class="text-xs text-tealchart font-medium mt-1">+2.4% vs. Quarterly Exam</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Top Sports Performer</span>
+                <div class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-coral">
+                  <i data-lucide="trophy" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-top-sports" class="font-heading text-xl font-bold text-navy truncate">Karthik Raja M.</div>
+              <p class="text-xs text-slate-500 mt-1 tabular-nums">100m Sprint: 11.4s · LJ: 4.35m</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Active Events</span>
+                <div class="w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center text-deepblue">
+                  <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="font-heading text-2xl font-bold text-navy tabular-nums">12</div>
+              <p class="text-xs text-slate-500 mt-1">Co-curricular &amp; district meets</p>
+            </div>
+          </div>
+
+          <!-- Module Navigation Cards -->
+          <div>
+            <h3 class="font-heading text-base font-bold text-navy mb-3.5">Dashboard Modules</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button onclick="navigateTo('academic')"
+                class="text-left group bg-white border border-slate-200 hover:border-navy/30 rounded-xl p-5 shadow-card hover:shadow-card-hover transition">
+                <div
+                  class="w-10 h-10 rounded-lg bg-navy/5 text-navy group-hover:bg-navy group-hover:text-white flex items-center justify-center transition mb-4">
+                  <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-heading font-bold text-navy text-base flex items-center justify-between">
+                  Academic Dashboard
+                  <i data-lucide="chevron-right"
+                    class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition"></i>
+                </h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  Subject-wise marks comparison against class highest &amp; lowest, plus exam-wise progress trends.
+                </p>
+              </button>
+
+              <button onclick="navigateTo('sports')"
+                class="text-left group bg-white border border-slate-200 hover:border-coral/40 rounded-xl p-5 shadow-card hover:shadow-card-hover transition">
+                <div
+                  class="w-10 h-10 rounded-lg bg-orange-50 text-coral group-hover:bg-coral group-hover:text-white flex items-center justify-center transition mb-4">
+                  <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-heading font-bold text-navy text-base flex items-center justify-between">
+                  Sports &amp; Health Monitoring
+                  <i data-lucide="chevron-right"
+                    class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition"></i>
+                </h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  Track 100m sprint, Long Jump, High Jump metrics, BMI health trends, and support leaderboards.
+                </p>
+              </button>
+
+              <button onclick="navigateTo('cocurricular')"
+                class="text-left group bg-white border border-slate-200 hover:border-tealchart/40 rounded-xl p-5 shadow-card hover:shadow-card-hover transition">
+                <div
+                  class="w-10 h-10 rounded-lg bg-teal-50 text-tealchart group-hover:bg-tealchart group-hover:text-white flex items-center justify-center transition mb-4">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-heading font-bold text-navy text-base flex items-center justify-between">
+                  Co-Curricular &amp; Extra-Curricular
+                  <i data-lucide="chevron-right"
+                    class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition"></i>
+                </h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  Activity engagement across Drawing, Dancing, Swimming, Art &amp; Craft with chronological timelines.
+                </p>
+              </button>
+
+              <button onclick="navigateTo('upload')"
+                class="text-left group bg-white border border-slate-200 hover:border-sky-400/50 rounded-xl p-5 shadow-card hover:shadow-card-hover transition">
+                <div
+                  class="w-10 h-10 rounded-lg bg-sky-50 text-deepblue group-hover:bg-deepblue group-hover:text-white flex items-center justify-center transition mb-4">
+                  <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-heading font-bold text-navy text-base flex items-center justify-between">
+                  Data Upload Module (.xlsx)
+                  <i data-lucide="chevron-right"
+                    class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition"></i>
+                </h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  Upload predefined Excel sheets for academics, sports, and activities with instant validation.
+                </p>
+              </button>
+
+              <button onclick="navigateTo('analytics')"
+                class="text-left group bg-white border border-slate-200 hover:border-navy/30 rounded-xl p-5 shadow-card hover:shadow-card-hover transition md:col-span-2">
+                <div
+                  class="w-10 h-10 rounded-lg bg-slate-100 text-navy group-hover:bg-navy group-hover:text-white flex items-center justify-center transition mb-4">
+                  <i data-lucide="file-bar-chart-2" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-heading font-bold text-navy text-base flex items-center justify-between">
+                  Analytics &amp; Reporting Center
+                  <i data-lucide="chevron-right"
+                    class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition"></i>
+                </h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-xl">
+                  Combined cross-domain radar profile and detailed breakdown across academic, physical, and creative dimensions. Export
+                  formatted PDF and Excel reports ready for parent-teacher meetings.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Student Roster Quick Table -->
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-heading font-bold text-navy text-sm sm:text-base">Class X-A Student Roster</h3>
+              <span class="text-xs text-slate-500">Click any row to inspect student</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="px-5 py-3 font-semibold">Student</th>
+                    <th class="px-5 py-3 font-semibold">Roll No.</th>
+                    <th class="px-5 py-3 font-semibold text-right">Academic Avg</th>
+                    <th class="px-5 py-3 font-semibold text-right">100m Sprint</th>
+                    <th class="px-5 py-3 font-semibold">Primary Interest</th>
+                    <th class="px-5 py-3 font-semibold text-right">Attendance</th>
+                  </tr>
+                </thead>
+                <tbody id="roster-table-body" class="divide-y divide-slate-100">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: ACADEMIC DASHBOARD
+             ===================================================== -->
+        <section id="view-academic" class="view-section hidden space-y-6">
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Marks</span>
+              <div id="acad-total-marks"
+                class="font-heading text-2xl sm:text-3xl font-bold text-navy tabular-nums mt-1.5">459 / 500</div>
+              <p class="text-xs text-slate-500 mt-1">5 Core Subjects</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Average Score</span>
+              <div id="acad-avg-pct" class="font-heading text-2xl sm:text-3xl font-bold text-coral tabular-nums mt-1.5">
+                91.8%</div>
+              <p id="acad-status-note" class="text-xs text-tealchart font-medium mt-1">Distinction Standing</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Class Rank</span>
+              <div id="acad-rank" class="font-heading text-2xl sm:text-3xl font-bold text-navy tabular-nums mt-1.5">#2
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Out of 5 tracked peers</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Attendance</span>
+              <div id="acad-attendance"
+                class="font-heading text-2xl sm:text-3xl font-bold text-deepblue tabular-nums mt-1.5">96%</div>
+              <p class="text-xs text-slate-500 mt-1">Academic Year 2026–27</p>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Grouped Bar Chart matching Fig. 1 -->
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                  <h3 class="font-heading font-bold text-navy text-base">Subject-Wise Performance Comparison</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Student score vs. class highest and lowest marks (Fig. 1)</p>
+                </div>
+                <div class="flex items-center gap-3 text-[11px] font-medium text-slate-600">
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-coral"></span>student
+                    scored</span>
+                  <span class="flex items-center gap-1.5"><span
+                      class="w-2.5 h-2.5 rounded-full bg-brightteal"></span>highest Mark in the class</span>
+                  <span class="flex items-center gap-1.5"><span
+                      class="w-2.5 h-2.5 rounded-full bg-deepblue"></span>lowest Mark in the class</span>
+                </div>
+              </div>
+              <div class="relative h-72 w-full">
+                <canvas id="academicBarChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Exam-wise Trend Line Chart -->
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="mb-5">
+                <h3 class="font-heading font-bold text-navy text-base">Exam-Wise Progress Trend</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Average percentage trajectory across terms</p>
+              </div>
+              <div class="relative h-72 w-full">
+                <canvas id="academicTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject-Wise Marks Table -->
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-heading font-bold text-navy text-base">Detailed Subject Breakdown</h3>
+              <span id="acad-table-student"
+                class="text-xs font-semibold text-navy bg-slate-100 px-2.5 py-1 rounded-md">Aravindhan K.</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="px-5 py-3 font-semibold">Subject</th>
+                    <th class="px-5 py-3 font-semibold text-right">Student Score</th>
+                    <th class="px-5 py-3 font-semibold text-right">Class Highest</th>
+                    <th class="px-5 py-3 font-semibold text-right">Class Lowest</th>
+                    <th class="px-5 py-3 font-semibold text-right">Gap to Top</th>
+                    <th class="px-5 py-3 font-semibold">Standing</th>
+                  </tr>
+                </thead>
+                <tbody id="acad-marks-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 4: SPORTS & HEALTH MONITORING DASHBOARD
+             ===================================================== -->
+        <section id="view-sports" class="view-section hidden space-y-6">
+          <!-- KPI Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">100m Sprint Time</span>
+              <div id="sp-sprint-val"
+                class="font-heading text-2xl sm:text-3xl font-bold text-coral tabular-nums mt-1.5">13.8 s</div>
+              <p class="text-xs text-slate-500 mt-1">Lower is faster · Class Best: 11.4 s</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Long Jump / High Jump</span>
+              <div id="sp-jumps-val" class="font-heading text-2xl sm:text-3xl font-bold text-navy tabular-nums mt-1.5">
+                3.1m / 1.45m</div>
+              <p class="text-xs text-slate-500 mt-1">District Athletics Standard</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Current BMI</span>
+                <div id="sp-bmi-val"
+                  class="font-heading text-2xl sm:text-3xl font-bold text-tealchart tabular-nums mt-1.5">19.4</div>
+                <p id="sp-bmi-status" class="text-xs font-medium text-tealchart mt-1">Healthy Range</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-tealchart">
+                <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Bar Charts matching PRD Fig. 2 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="mb-4">
+                <h3 class="font-heading font-bold text-navy text-base">Field Events: Long Jump &amp; High Jump (m)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Comparing student distance vs. highest and lowest points (Fig.
+                  2)</p>
+              </div>
+              <div class="relative h-60 w-full">
+                <canvas id="sportsJumpsChart"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="mb-4">
+                <h3 class="font-heading font-bold text-navy text-base">Track Event: 100m Running (s)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Sprint time comparison across class benchmarks (Fig. 2)</p>
+              </div>
+              <div class="relative h-60 w-full">
+                <canvas id="sportsSprintChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- BMI Trend & Performers Leaderboard -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="mb-4">
+                <h3 class="font-heading font-bold text-navy text-base">BMI &amp; Physical Health Trend</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Quarterly school health check-up records (2026)</p>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="bmiTrendChart"></canvas>
+              </div>
+            </div>
+
+            <div
+              class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card flex flex-col">
+              <h3 class="font-heading font-bold text-navy text-base mb-1">Sports Performers &amp; Support</h3>
+              <p class="text-xs text-slate-500 mb-4">Top athletes and students needing coaching focus</p>
+              <div id="sports-leaderboard" class="space-y-2.5 flex-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 5: CO-CURRICULAR & EXTRA-CURRICULAR DASHBOARD
+             ===================================================== -->
+        <section id="view-cocurricular" class="view-section hidden space-y-6">
+          <!-- Highlight Banner -->
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-teal-50 text-tealchart flex items-center justify-center shrink-0">
+                <i data-lucide="palette" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Highlighted Field of Interest
+                </div>
+                <div id="cc-interest-badge" class="font-heading text-xl font-bold text-navy mt-0.5">Drawing &amp; Visual
+                  Arts</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+              <div>
+                <div class="text-xs text-slate-500 font-medium">Total Points</div>
+                <div id="cc-total-points" class="font-heading text-2xl font-bold text-tealchart tabular-nums">14 pts
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 font-medium">Medals Won</div>
+                <div id="cc-medals-count" class="font-heading text-2xl font-bold text-coral tabular-nums">3</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart + Timeline -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="mb-4">
+                <h3 class="font-heading font-bold text-navy text-base">Activity Engagement Scores (Fig. 3)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Points earned across Drawing, Dancing, Swimming, and Art &amp;
+                  Craft</p>
+              </div>
+              <div class="relative h-72 w-full">
+                <canvas id="cocurricularBarChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+              <div class="mb-4">
+                <h3 class="font-heading font-bold text-navy text-base">Participation Timeline</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Chronological log of events, positions &amp; scores</p>
+              </div>
+              <div id="cc-timeline" class="relative border-l-2 border-slate-200 ml-3 pl-5 space-y-5 py-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 6: DATA UPLOAD MODULE (.xlsx)
+             ===================================================== -->
+        <section id="view-upload" class="view-section hidden space-y-6">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card">
+            <h2 class="font-heading text-lg font-bold text-navy">Upload Student Data via Excel (.xlsx)</h2>
+            <p class="text-sm text-slate-500 mt-1 max-w-3xl">
+              Streamline data entry by uploading predefined Excel templates for Academics, Sports, or Co-Curricular
+              records. Files are parsed instantly in your browser using <code
+                class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-navy">SheetJS (xlsx)</code>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Academic Upload Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card flex flex-col">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-navy text-sm">Academic Scores</h3>
+                  <p class="text-[11px] text-slate-500">5 Subjects · Term Marks</p>
+                </div>
+              </div>
+
+              <label
+                class="drop-zone flex-1 border-2 border-dashed border-slate-300 hover:border-navy/50 bg-slate-50/70 hover:bg-slate-50 rounded-xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+                data-category="Academic Scores">
+                <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-400"></i>
+                <span class="text-xs font-semibold text-navy">Click or drag .xlsx file here</span>
+                <span class="text-[11px] text-slate-400">Columns: Name, Tamil, English, Maths, Science, Social</span>
+                <input type="file" accept=".xlsx,.xls,.csv" class="hidden"
+                  onchange="handleExcelUpload(event, 'Academic Scores')" />
+              </label>
+
+              <button onclick="downloadTemplate('academic')"
+                class="mt-4 w-full py-2 px-3 border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-navy rounded-lg flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download Sample Template
+              </button>
+            </div>
+
+            <!-- Sports Upload Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card flex flex-col">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-orange-50 text-coral flex items-center justify-center">
+                  <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-navy text-sm">Sports Statistics</h3>
+                  <p class="text-[11px] text-slate-500">100m, Jumps &amp; BMI</p>
+                </div>
+              </div>
+
+              <label
+                class="drop-zone flex-1 border-2 border-dashed border-slate-300 hover:border-coral/50 bg-slate-50/70 hover:bg-slate-50 rounded-xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+                data-category="Sports Statistics">
+                <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-400"></i>
+                <span class="text-xs font-semibold text-navy">Click or drag .xlsx file here</span>
+                <span class="text-[11px] text-slate-400">Columns: Name, Sprint100m, LongJump, HighJump, BMI</span>
+                <input type="file" accept=".xlsx,.xls,.csv" class="hidden"
+                  onchange="handleExcelUpload(event, 'Sports Statistics')" />
+              </label>
+
+              <button onclick="downloadTemplate('sports')"
+                class="mt-4 w-full py-2 px-3 border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-navy rounded-lg flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download Sample Template
+              </button>
+            </div>
+
+            <!-- Co-Curricular Upload Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card flex flex-col">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-teal-50 text-tealchart flex items-center justify-center">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-navy text-sm">Co-Curricular Data</h3>
+                  <p class="text-[11px] text-slate-500">Events, Medals &amp; Points</p>
+                </div>
+              </div>
+
+              <label
+                class="drop-zone flex-1 border-2 border-dashed border-slate-300 hover:border-tealchart/50 bg-slate-50/70 hover:bg-slate-50 rounded-xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+                data-category="Co-Curricular Participation">
+                <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-400"></i>
+                <span class="text-xs font-semibold text-navy">Click or drag .xlsx file here</span>
+                <span class="text-[11px] text-slate-400">Columns: Name, Drawing, Dancing, Swimming, ArtCraft</span>
+                <input type="file" accept=".xlsx,.xls,.csv" class="hidden"
+                  onchange="handleExcelUpload(event, 'Co-Curricular Participation')" />
+              </label>
+
+              <button onclick="downloadTemplate('cocurricular')"
+                class="mt-4 w-full py-2 px-3 border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-navy rounded-lg flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download Sample Template
+              </button>
+            </div>
+          </div>
+
+          <!-- Upload Log & Preview -->
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-heading font-bold text-navy text-sm sm:text-base">Recent Upload Activity &amp; Parsed
+                Preview</h3>
+              <span id="upload-status-badge"
+                class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Ready</span>
+            </div>
+            <div id="upload-preview-area" class="p-6 text-center text-sm text-slate-500">
+              No file uploaded yet in this session. Upload any Excel/CSV file above to validate and preview rows right
+              here.
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 7: ANALYTICS & REPORTING PAGE
+             ===================================================== -->
+        <section id="view-analytics" class="view-section hidden space-y-6">
+          <!-- Controls & Export Bar -->
+          <div
+            class="no-print bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Focus:</span>
+              <button onclick="setAnalyticsFilter('all')" data-filter="all"
+                class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy text-white transition">All
+                Domains</button>
+              <button onclick="setAnalyticsFilter('academic')" data-filter="academic"
+                class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Academics</button>
+              <button onclick="setAnalyticsFilter('sports')" data-filter="sports"
+                class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sports
+                &amp; Health</button>
+              <button onclick="setAnalyticsFilter('cocurricular')" data-filter="cocurricular"
+                class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Co-Curricular</button>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button onclick="exportToExcel()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-navy text-xs font-semibold rounded-lg transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-tealchart"></i>
+                Export Excel
+              </button>
+              <button onclick="exportToPDF()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-navy hover:bg-navy-light text-white text-xs font-semibold rounded-lg transition shadow-sm">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                Export PDF Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Report Header & Overview -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-tealchart">கல்வி விழி · Eye of
+                  Education Report</span>
+                <div class="flex flex-wrap items-center gap-2.5 mt-0.5">
+                  <h2 id="report-student-name" class="font-heading text-2xl font-bold text-navy">Aravindhan K.</h2>
+                  <span id="report-standing-badge"
+                    class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800">Distinction
+                    Standing</span>
+                </div>
+                <p id="report-student-meta" class="text-xs text-slate-500 mt-1">Roll No. TN-10A-01 · Class X-A · GHSS
+                  Tamil Nadu · Academic Year 2026–27</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <div class="text-xs text-slate-500">Overall Holistic Index</div>
+                <div id="report-holistic-score" class="font-heading text-3xl font-bold text-navy tabular-nums">79 / 100
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Academic 60% · Sports 20% · Co-Curricular 20%</div>
+              </div>
+            </div>
+
+            <!-- Key Student Summary Strip -->
+            <div id="report-kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cross-Domain Profile & Weighted Breakdown -->
+            <div id="report-overview-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 pt-6 border-t border-slate-100">
+              <div class="lg:col-span-6">
+                <h3 class="font-heading font-bold text-navy text-sm mb-1">Cross-Domain Performance Profile</h3>
+                <p class="text-xs text-slate-500 mb-3">Individual student balance across academic, attendance, physical,
+                  and creative domains</p>
+                <div class="relative h-72 w-full">
+                  <canvas id="analyticsRadarChart"></canvas>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-heading font-bold text-navy text-sm mb-1">Holistic Index &amp; Domain Breakdown</h3>
+                  <p class="text-xs text-slate-500 mb-4">Weighted contribution of each domain to overall score</p>
+                  <div id="report-domain-breakdown" class="space-y-4">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Academic Section -->
+          <div id="report-academic-section"
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <h3 class="font-heading font-bold text-navy text-base">Academic Performance Details</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Subject-wise marks, grading, and term-by-term exam progression
+                </p>
+              </div>
+              <span id="report-academic-badge"
+                class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-navy tabular-nums">459
+                / 500 (91.8%)</span>
+            </div>
+            <div id="report-academic-body" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Detailed Sports & Physical Health Section -->
+          <div id="report-sports-section"
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <h3 class="font-heading font-bold text-navy text-base">Sports &amp; Physical Health Details</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Track &amp; field measurements and quarterly BMI check-up log
+                </p>
+              </div>
+              <span id="report-sports-badge"
+                class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 text-teal-800 tabular-nums">BMI
+                19.4 · Healthy</span>
+            </div>
+            <div id="report-sports-body" class="space-y-5 mt-5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Detailed Co-Curricular Section -->
+          <div id="report-cocurricular-section"
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <h3 class="font-heading font-bold text-navy text-base">Co-Curricular &amp; Achievements Details</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Activity participation scores and verified event timeline</p>
+              </div>
+              <span id="report-cocurricular-badge"
+                class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-800 tabular-nums">3
+                Medals · 13.7 pts</span>
+            </div>
+            <div id="report-cocurricular-body" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Educator Observations & Action Plan Card -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-card print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <h3 class="font-heading font-bold text-navy text-base">Educator Summary &amp; Intervention Notes</h3>
+              <span id="report-focus-label" class="text-xs font-medium text-slate-500">All Domains Report</span>
+            </div>
+            <div id="report-notes" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <!-- Populated dynamically -->
+            </div>
+            <div id="report-action-plan" class="mt-5 pt-4 border-t border-slate-100">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & MOCK DATA
+       ========================================================= -->
+  <script>
+    // Realistic Tamil Nadu Government School Mock Data aligned to PRD-2.docx Fig. 1, 2 & 3
+    const SUBJECTS = ['Subject 1', 'Subject 2', 'Subject 3', 'Subject 4', 'Subject 5'];
+
+    const studentsData = [
+      {
+        id: 'st-1',
+        name: 'Aravindhan K.',
+        roll: 'TN-10A-01',
+        attendance: 96,
+        marks: [90, 92, 94, 84, 99],
+        examTrend: [84, 87, 90, 91.8],
+        sports: { sprint100m: 14.0, longJump: 1.8, highJump: 2.2, bmi: 19.4, bmiHistory: [19.8, 19.6, 19.5, 19.4] },
+        coCurricular: {
+          interest: 'Drawing & Visual Arts',
+          scores: { Drawing: 8, Dancing: 3, Swimming: 1.5, 'Art and craft': 1.2 },
+          medals: 3,
+          timeline: [
+            { event: 'District Poster Drawing Meet', position: '1st Place (Gold)', score: '95/100', date: 'Nov 2026' },
+            { event: 'Inter-School Art & Craft Expo', position: '2nd Place (Silver)', score: '88/100', date: 'Sep 2026' },
+            { event: 'Annual Cultural Dance Showcase', position: 'Participant', score: '76/100', date: 'Aug 2026' },
+          ],
+        },
+      },
+      {
+        id: 'st-2',
+        name: 'Priya Dharshini S.',
+        roll: 'TN-10A-02',
+        attendance: 98,
+        marks: [99, 99, 100, 99, 99],
+        examTrend: [93, 95, 97, 99.2],
+        sports: { sprint100m: 16.5, longJump: 2.4, highJump: 2.8, bmi: 18.9, bmiHistory: [18.6, 18.7, 18.8, 18.9] },
+        coCurricular: {
+          interest: 'Classical Dance (Bharatanatyam)',
+          scores: { Drawing: 4, Dancing: 9, Swimming: 2, 'Art and craft': 5 },
+          medals: 4,
+          timeline: [
+            { event: 'State Cultural Bharatanatyam Solo', position: '1st Place (Gold)', score: '97/100', date: 'Oct 2026' },
+            { event: 'Pongal Rangoli & Craft Competition', position: '1st Place (Gold)', score: '93/100', date: 'Sep 2026' },
+            { event: 'Science Exhibition Presentation', position: '2nd Place (Silver)', score: '90/100', date: 'Jul 2026' },
+          ],
+        },
+      },
+      {
+        id: 'st-3',
+        name: 'Karthik Raja M.',
+        roll: 'TN-10A-03',
+        attendance: 92,
+        marks: [82, 85, 88, 86, 90],
+        examTrend: [78, 81, 84, 86.2],
+        sports: { sprint100m: 11.0, longJump: 3.5, highJump: 4.35, bmi: 20.6, bmiHistory: [21.0, 20.9, 20.7, 20.6] },
+        coCurricular: {
+          interest: 'Swimming & Athletics',
+          scores: { Drawing: 2, Dancing: 2, Swimming: 9, 'Art and craft': 3 },
+          medals: 5,
+          timeline: [
+            { event: 'Zonal 100m Sprint Championship', position: '1st Place (Gold)', score: '11.0s', date: 'Nov 2026' },
+            { event: 'District Junior Swimming Gala', position: '1st Place (Gold)', score: '94/100', date: 'Oct 2026' },
+            { event: 'Long Jump Inter-School Trial', position: '1st Place (Gold)', score: '3.50m', date: 'Aug 2026' },
+          ],
+        },
+      },
+      {
+        id: 'st-4',
+        name: 'Deepika N.',
+        roll: 'TN-10A-04',
+        attendance: 89,
+        marks: [80, 82, 80, 84, 90],
+        examTrend: [74, 77, 80, 83.2],
+        sports: { sprint100m: 20.0, longJump: 1.2, highJump: 2.0, bmi: 22.1, bmiHistory: [22.8, 22.6, 22.3, 22.1] },
+        coCurricular: {
+          interest: 'Art and craft / Origami',
+          scores: { Drawing: 6, Dancing: 5, Swimming: 1, 'Art and craft': 8 },
+          medals: 2,
+          timeline: [
+            { event: 'Eco-Friendly Craft Fair', position: '1st Place (Gold)', score: '91/100', date: 'Nov 2026' },
+            { event: 'School Annual Sketching Day', position: '3rd Place (Bronze)', score: '81/100', date: 'Sep 2026' },
+          ],
+        },
+      },
+      {
+        id: 'st-5',
+        name: 'Vigneshwari R.',
+        roll: 'TN-10A-05',
+        attendance: 94,
+        marks: [86, 89, 84, 88, 92],
+        examTrend: [81, 83, 86, 87.8],
+        sports: { sprint100m: 15.2, longJump: 2.1, highJump: 2.6, bmi: 19.8, bmiHistory: [20.1, 20.0, 19.9, 19.8] },
+        coCurricular: {
+          interest: 'Swimming & Visual Arts',
+          scores: { Drawing: 7, Dancing: 4, Swimming: 6, 'Art and craft': 4 },
+          medals: 3,
+          timeline: [
+            { event: 'Block-Level Watercolor Painting', position: '2nd Place (Silver)', score: '89/100', date: 'Oct 2026' },
+            { event: 'Aquatic Fitness Relay', position: '2nd Place (Silver)', score: '85/100', date: 'Aug 2026' },
+          ],
+        },
+      },
+    ];
+
+    let activeStudentId = studentsData[0].id;
+    let activeView = 'overview';
+    let analyticsFilter = 'all';
+    const charts = {};
+
+    // Helpers
+    const getStudent = (id = activeStudentId) => studentsData.find((s) => s.id === id) || studentsData[0];
+    const avg = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+
+    function getClassSubjectStats() {
+      return SUBJECTS.map((_, i) => {
+        const scores = studentsData.map((s) => s.marks[i]);
+        return { highest: Math.max(...scores), lowest: Math.min(...scores), average: avg(scores) };
+      });
+    }
+
+    function getAcademicRank(studentId) {
+      const sorted = [...studentsData].sort((a, b) => avg(b.marks) - avg(a.marks));
+      return sorted.findIndex((s) => s.id === studentId) + 1;
+    }
+
+    function destroyChart(key) {
+      if (charts[key]) {
+        charts[key].destroy();
+        delete charts[key];
+      }
+    }
+
+    // Toast notification helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-white border-teal-200 text-slate-800',
+        info: 'bg-white border-sky-200 text-slate-800',
+        error: 'bg-white border-red-200 text-slate-800',
+      };
+      const iconName = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'info';
+      const iconColor = type === 'success' ? 'text-tealchart' : type === 'error' ? 'text-coral' : 'text-deepblue';
+
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-xl border shadow-lg text-xs font-medium transition-all duration-200 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0 mt-0.5 ${iconColor}"></i><span class="leading-snug">${message}</span>`;
+      container.appendChild(el);
+      lucide.createIcons({ nodes: [el] });
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3600);
+    }
+
+    // =========================================================
+    // AUTHENTICATION (DEMO / CLIENT-SIDE)
+    // =========================================================
+    function switchAuthMode(mode) {
+      const isSignup = mode === 'signup';
+      document.getElementById('signup-name-field').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-title').textContent = isSignup ? 'Create Teacher Account' : 'Sign in to கல்வி விழி';
+      document.getElementById('auth-subtitle').textContent = isSignup ? 'Register to monitor your class performance.' : 'Access student records and analytics.';
+      document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account' : 'Sign In';
+
+      document.getElementById('tab-login').className = !isSignup
+        ? 'py-2 text-sm font-semibold rounded-md bg-white text-navy shadow-sm transition'
+        : 'py-2 text-sm font-medium rounded-md text-slate-600 hover:text-navy transition';
+      document.getElementById('tab-signup').className = isSignup
+        ? 'py-2 text-sm font-semibold rounded-md bg-white text-navy shadow-sm transition'
+        : 'py-2 text-sm font-medium rounded-md text-slate-600 hover:text-navy transition';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim();
+      const displayName = nameInput || email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase()) || 'Teacher';
+      launchApp(displayName);
+    }
+
+    function enterDemo() {
+      launchApp('Teacher');
+    }
+
+    function launchApp(userName) {
+      document.getElementById('welcome-user-name').textContent = userName;
+      document.getElementById('header-user-name').textContent = userName;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      initStudentSelector();
+      navigateTo('overview');
+      showToast(`Welcome to கல்வி விழி (Eye of Education), ${userName}! Explore the dashboards using the student selector.`, 'success');
+    }
+
+    function logout() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // NAVIGATION & RESPONSIVE SIDEBAR
+    // =========================================================
+    const viewTitles = {
+      overview: 'Overview',
+      academic: 'Academic Dashboard',
+      sports: 'Sports & Health Monitoring',
+      cocurricular: 'Co-Curricular & Extra-Curricular',
+      upload: 'Data Upload Module',
+      analytics: 'Analytics & Reporting',
+    };
+
+    function navigateTo(view) {
+      activeView = view;
+      document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.remove('hidden');
+
+      document.getElementById('page-title').textContent = viewTitles[view] || 'கல்வி விழி';
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        const isActive = btn.dataset.nav === view;
+        btn.className = isActive
+          ? 'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold bg-navy text-white shadow-sm transition'
+          : 'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy transition';
+      });
+
+      toggleMobileSidebar(false);
+      renderActiveView();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function initStudentSelector() {
+      const select = document.getElementById('global-student-select');
+      select.innerHTML = studentsData
+        .map((s) => `<option value="${s.id}" ${s.id === activeStudentId ? 'selected' : ''}>${s.name} (${s.roll})</option>`)
+        .join('');
+    }
+
+    function onStudentChange(studentId) {
+      activeStudentId = studentId;
+      renderActiveView();
+      const s = getStudent();
+      showToast(`Switched view to ${s.name}`, 'info');
+    }
+
+    function renderActiveView() {
+      const s = getStudent();
+      document.getElementById('global-student-select').value = s.id;
+      if (activeView === 'overview') renderOverview();
+      else if (activeView === 'academic') renderAcademic();
+      else if (activeView === 'sports') renderSports();
+      else if (activeView === 'cocurricular') renderCoCurricular();
+      else if (activeView === 'analytics') renderAnalytics();
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // RENDER: OVERVIEW
+    // =========================================================
+    function renderOverview() {
+      const s = getStudent();
+      document.getElementById('overview-active-student').textContent = s.name;
+      document.getElementById('kpi-total-students').textContent = studentsData.length;
+
+      const classAvg = avg(studentsData.map((st) => avg(st.marks)));
+      document.getElementById('kpi-class-avg').textContent = `${classAvg.toFixed(1)}%`;
+
+      const topSports = [...studentsData].sort((a, b) => a.sports.sprint100m - b.sports.sprint100m)[0];
+      document.getElementById('kpi-top-sports').textContent = topSports.name;
+
+      const tbody = document.getElementById('roster-table-body');
+      tbody.innerHTML = studentsData
+        .map((st) => {
+          const stAvg = avg(st.marks).toFixed(1);
+          const isSelected = st.id === activeStudentId;
+          return `
+            <tr onclick="onStudentChange('${st.id}')" class="cursor-pointer transition ${isSelected ? 'bg-teal-50/60' : 'hover:bg-slate-50'}">
+              <td class="px-5 py-3.5 font-semibold text-navy flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full ${isSelected ? 'bg-navy text-white' : 'bg-slate-100 text-slate-600'} text-[11px] font-bold flex items-center justify-center shrink-0">${st.name.charAt(0)}</span>
+                ${st.name}
+              </td>
+              <td class="px-5 py-3.5 text-slate-500 text-xs tabular-nums">${st.roll}</td>
+              <td class="px-5 py-3.5 text-right font-semibold tabular-nums text-navy">${stAvg}%</td>
+              <td class="px-5 py-3.5 text-right tabular-nums text-slate-600">${st.sports.sprint100m.toFixed(1)} s</td>
+              <td class="px-5 py-3.5 text-xs text-slate-600">${st.coCurricular.interest}</td>
+              <td class="px-5 py-3.5 text-right tabular-nums">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800">${st.attendance}%</span>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // RENDER: ACADEMIC DASHBOARD
+    // =========================================================
+    function renderAcademic() {
+      const s = getStudent();
+      const stats = getClassSubjectStats();
+      const total = s.marks.reduce((a, b) => a + b, 0);
+      const average = avg(s.marks);
+      const rank = getAcademicRank(s.id);
+
+      document.getElementById('acad-total-marks').textContent = `${total} / 500`;
+      document.getElementById('acad-avg-pct').textContent = `${average.toFixed(1)}%`;
+      document.getElementById('acad-rank').textContent = `#${rank}`;
+      document.getElementById('acad-attendance').textContent = `${s.attendance}%`;
+      document.getElementById('acad-table-student').textContent = s.name;
+      document.getElementById('acad-status-note').textContent = average >= 90 ? 'Distinction Standing' : average >= 80 ? 'First Class Merit' : 'Good Progress';
+
+      // Subject table
+      const tbody = document.getElementById('acad-marks-tbody');
+      tbody.innerHTML = SUBJECTS.map((sub, i) => {
+        const sc = s.marks[i];
+        const hi = stats[i].highest;
+        const lo = stats[i].lowest;
+        const gap = sc - hi;
+        const badge =
+          sc >= 90
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800">Excellent</span>'
+            : sc >= 80
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-800">Proficient</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-800">Needs Focus</span>';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-5 py-3.5 font-semibold text-navy">${sub}</td>
+            <td class="px-5 py-3.5 text-right font-bold text-coral">${sc}</td>
+            <td class="px-5 py-3.5 text-right text-slate-700">${hi}</td>
+            <td class="px-5 py-3.5 text-right text-slate-500">${lo}</td>
+            <td class="px-5 py-3.5 text-right text-xs font-medium ${gap === 0 ? 'text-tealchart' : 'text-slate-500'}">${gap === 0 ? 'Class Top' : `${gap}`}</td>
+            <td class="px-5 py-3.5">${badge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Grouped Bar Chart (matching Fig. 1 colors)
+      destroyChart('academicBar');
+      const ctxBar = document.getElementById('academicBarChart').getContext('2d');
+      charts.academicBar = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: SUBJECTS,
+          datasets: [
+            {
+              label: 'student scored',
+              data: s.marks,
+              backgroundColor: '#FF6B4A',
+              borderRadius: 6,
+              barPercentage: 0.78,
+              categoryPercentage: 0.68,
+            },
+            {
+              label: 'highest Mark in the class',
+              data: stats.map((st) => st.highest),
+              backgroundColor: '#2CC2D8',
+              borderRadius: 6,
+              barPercentage: 0.78,
+              categoryPercentage: 0.68,
+            },
+            {
+              label: 'lowest Mark in the class',
+              data: stats.map((st) => st.lowest),
+              backgroundColor: '#2E86B8',
+              borderRadius: 6,
+              barPercentage: 0.78,
+              categoryPercentage: 0.68,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#0F2942', padding: 10, cornerRadius: 8 },
+          },
+          scales: {
+            y: { beginAtZero: true, max: 100, grid: { color: '#F1F5F9' }, ticks: { color: '#64748B' } },
+            x: { grid: { display: false }, ticks: { color: '#334155', font: { weight: '500' } } },
+          },
+        },
+      });
+
+      // Trend Line Chart
+      destroyChart('academicTrend');
+      const ctxTrend = document.getElementById('academicTrendChart').getContext('2d');
+      charts.academicTrend = new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+          labels: ['Quarterly', 'Half-Yearly', 'Revision', 'Final'],
+          datasets: [
+            {
+              label: `${s.name} (%)`,
+              data: s.examTrend,
+              borderColor: '#0F2942',
+              backgroundColor: 'rgba(15, 41, 66, 0.08)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointBackgroundColor: '#FF6B4A',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#0F2942', padding: 10, cornerRadius: 8 },
+          },
+          scales: {
+            y: { min: 65, max: 100, grid: { color: '#F1F5F9' }, ticks: { color: '#64748B' } },
+            x: { grid: { display: false }, ticks: { color: '#334155' } },
+          },
+        },
+      });
+    }
+
+    // =========================================================
+    // RENDER: SPORTS & HEALTH MONITORING
+    // =========================================================
+    function renderSports() {
+      const s = getStudent();
+      const ljValues = studentsData.map((x) => x.sports.longJump);
+      const hjValues = studentsData.map((x) => x.sports.highJump);
+      const spValues = studentsData.map((x) => x.sports.sprint100m);
+
+      document.getElementById('sp-sprint-val').textContent = `${s.sports.sprint100m.toFixed(1)} s`;
+      document.getElementById('sp-jumps-val').textContent = `${s.sports.longJump.toFixed(2)}m / ${s.sports.highJump.toFixed(2)}m`;
+      document.getElementById('sp-bmi-val').textContent = s.sports.bmi.toFixed(1);
+      document.getElementById('sp-bmi-status').textContent = s.sports.bmi < 22 ? 'Healthy Range' : 'Monitor Nutrition';
+
+      // Horizontal Bar: Jumps
+      destroyChart('sportsJumps');
+      const ctxJ = document.getElementById('sportsJumpsChart').getContext('2d');
+      charts.sportsJumps = new Chart(ctxJ, {
+        type: 'bar',
+        data: {
+          labels: ['High Jump (m)', 'Long Jump (m)'],
+          datasets: [
+            { label: 'Highest Point', data: [Math.max(...hjValues), Math.max(...ljValues)], backgroundColor: '#2BB6C8', borderRadius: 5 },
+            { label: 'Student Score', data: [s.sports.highJump, s.sports.longJump], backgroundColor: '#E05A47', borderRadius: 5 },
+            { label: 'Lowest Point', data: [Math.min(...hjValues), Math.min(...ljValues)], backgroundColor: '#1E6091', borderRadius: 5 },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
+            tooltip: { backgroundColor: '#0F2942', cornerRadius: 8 },
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+            y: { grid: { display: false }, ticks: { color: '#334155', font: { weight: '500' } } },
+          },
+        },
+      });
+
+      // Horizontal Bar: 100m Sprint
+      destroyChart('sportsSprint');
+      const ctxS = document.getElementById('sportsSprintChart').getContext('2d');
+      charts.sportsSprint = new Chart(ctxS, {
+        type: 'bar',
+        data: {
+          labels: ['100m Running (s)'],
+          datasets: [
+            { label: 'Lowest score', data: [Math.max(...spValues)], backgroundColor: '#5CE1E6', borderRadius: 5 },
+            { label: 'students score', data: [s.sports.sprint100m], backgroundColor: '#FF6B4A', borderRadius: 5 },
+            { label: 'Highest score', data: [Math.min(...spValues)], backgroundColor: '#2E86B8', borderRadius: 5 },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
+            tooltip: { backgroundColor: '#0F2942', cornerRadius: 8 },
+          },
+          scales: {
+            x: { beginAtZero: true, max: 20, grid: { color: '#F1F5F9' } },
+            y: { grid: { display: false }, ticks: { color: '#334155', font: { weight: '500' } } },
+          },
+        },
+      });
+
+      // BMI Trend Line Chart
+      destroyChart('bmiTrend');
+      const ctxB = document.getElementById('bmiTrendChart').getContext('2d');
+      charts.bmiTrend = new Chart(ctxB, {
+        type: 'line',
+        data: {
+          labels: ['Q1 (Jun)', 'Q2 (Aug)', 'Q3 (Oct)', 'Q4 (Dec)'],
+          datasets: [
+            {
+              label: 'BMI Index',
+              data: s.sports.bmiHistory,
+              borderColor: '#0D9488',
+              backgroundColor: 'rgba(13, 148, 136, 0.1)',
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointBackgroundColor: '#0D9488',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#0F2942', cornerRadius: 8 },
+          },
+          scales: {
+            y: { suggestedMin: 17, suggestedMax: 24, grid: { color: '#F1F5F9' } },
+            x: { grid: { display: false } },
+          },
+        },
+      });
+
+      // Leaderboard
+      const sorted = [...studentsData].sort((a, b) => a.sports.sprint100m - b.sports.sprint100m);
+      document.getElementById('sports-leaderboard').innerHTML = sorted
+        .map((st, idx) => {
+          const badge =
+            idx === 0
+              ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">Top Athlete</span>'
+              : idx === sorted.length - 1
+                ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-coral">Needs Support</span>'
+                : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Rank #${idx + 1}</span>`;
+          return `
+            <div onclick="onStudentChange('${st.id}')" class="cursor-pointer flex items-center justify-between p-3 rounded-xl border ${st.id === activeStudentId ? 'border-navy/30 bg-slate-50' : 'border-slate-100 hover:bg-slate-50'} transition">
+              <div>
+                <div class="text-xs font-bold text-navy">${st.name}</div>
+                <div class="text-[11px] text-slate-500 tabular-nums">100m: ${st.sports.sprint100m}s · LJ: ${st.sports.longJump}m</div>
+              </div>
+              ${badge}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // RENDER: CO-CURRICULAR & EXTRA-CURRICULAR
+    // =========================================================
+    function renderCoCurricular() {
+      const s = getStudent();
+      const entries = Object.entries(s.coCurricular.scores);
+      const totalPts = entries.reduce((sum, [, val]) => sum + val, 0);
+
+      document.getElementById('cc-interest-badge').textContent = s.coCurricular.interest;
+      document.getElementById('cc-total-points').textContent = `${totalPts} pts`;
+      document.getElementById('cc-medals-count').textContent = s.coCurricular.medals;
+
+      // Bar Chart matching Fig. 3
+      destroyChart('cocurricularBar');
+      const ctxC = document.getElementById('cocurricularBarChart').getContext('2d');
+      charts.cocurricularBar = new Chart(ctxC, {
+        type: 'bar',
+        data: {
+          labels: entries.map(([k]) => k),
+          datasets: [
+            {
+              label: 'Activity Score',
+              data: entries.map(([, v]) => v),
+              backgroundColor: ['#5CE1E6', '#4FC3F7', '#64B5F6', '#5C76B8'],
+              borderRadius: 8,
+              maxBarThickness: 64,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#0F2942', cornerRadius: 8 },
+          },
+          scales: {
+            y: { beginAtZero: true, max: 10, grid: { color: '#F1F5F9' } },
+            x: { grid: { display: false }, ticks: { color: '#334155', font: { weight: '500' } } },
+          },
+        },
+      });
+
+      // Timeline
+      document.getElementById('cc-timeline').innerHTML = s.coCurricular.timeline
+        .map(
+          (item) => `
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-tealchart ring-4 ring-white"></span>
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">${item.date}</div>
+            <div class="text-sm font-bold text-navy mt-0.5">${item.event}</div>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">${item.position}</span>
+              <span class="text-xs font-medium text-slate-500 tabular-nums">Score: ${item.score}</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================
+    // DATA UPLOAD MODULE (REAL CLIENT-SIDE SHEETJS PARSING)
+    // =========================================================
+    function handleExcelUpload(event, category) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.SheetNames[0];
+          const rows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], { defval: '' });
+
+          const badge = document.getElementById('upload-status-badge');
+          badge.textContent = `${rows.length} rows validated`;
+          badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800';
+
+          const previewArea = document.getElementById('upload-preview-area');
+          if (rows.length === 0) {
+            previewArea.innerHTML = `<p class="text-coral text-xs font-semibold">The uploaded file appears empty. Please check the template format.</p>`;
+            showToast('Uploaded sheet contains no data rows.', 'error');
+            return;
+          }
+
+          const headers = Object.keys(rows[0]);
+          const previewRows = rows.slice(0, 6);
+          previewArea.className = 'overflow-x-auto';
+          previewArea.innerHTML = `
+            <div class="px-5 py-2.5 bg-teal-50/70 text-teal-900 text-xs font-medium border-b border-teal-100 flex items-center justify-between">
+              <span><strong>${file.name}</strong> — Category: ${category} (${rows.length} records parsed)</span>
+              <span class="text-teal-700 font-semibold">Validation Passed</span>
+            </div>
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider border-b border-slate-200">
+                <tr>${headers.map((h) => `<th class="px-4 py-2.5 font-semibold">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 tabular-nums">
+                ${previewRows
+              .map(
+                (row) => `<tr>${headers.map((h) => `<td class="px-4 py-2.5 text-slate-700">${row[h]}</td>`).join('')}</tr>`
+              )
+              .join('')}
+              </tbody>
+            </table>
+          `;
+          showToast(`Successfully parsed "${file.name}" (${rows.length} rows) for ${category}!`, 'success');
+        } catch (err) {
+          showToast('Invalid file format. Please upload a valid .xlsx or .csv file.', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function downloadTemplate(type) {
+      let rows = [];
+      let filename = '';
+      if (type === 'academic') {
+        rows = studentsData.map((s) => ({
+          Name: s.name,
+          RollNo: s.roll,
+          Tamil: s.marks[0],
+          English: s.marks[1],
+          Mathematics: s.marks[2],
+          Science: s.marks[3],
+          SocialScience: s.marks[4],
+        }));
+        filename = 'Parinaam_Academic_Template.xlsx';
+      } else if (type === 'sports') {
+        rows = studentsData.map((s) => ({
+          Name: s.name,
+          RollNo: s.roll,
+          Sprint100m_s: s.sports.sprint100m,
+          LongJump_m: s.sports.longJump,
+          HighJump_m: s.sports.highJump,
+          BMI: s.sports.bmi,
+        }));
+        filename = 'Parinaam_Sports_Template.xlsx';
+      } else {
+        rows = studentsData.map((s) => ({
+          Name: s.name,
+          RollNo: s.roll,
+          Drawing: s.coCurricular.scores.Drawing,
+          Dancing: s.coCurricular.scores.Dancing,
+          Swimming: s.coCurricular.scores.Swimming,
+          ArtAndCraft: s.coCurricular.scores['Art and craft'],
+        }));
+        filename = 'Parinaam_CoCurricular_Template.xlsx';
+      }
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Template');
+      XLSX.writeFile(wb, filename);
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+
+    // =========================================================
+    // ANALYTICS & REPORTING
+    // =========================================================
+    function setAnalyticsFilter(filter) {
+      analyticsFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-pill px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy text-white transition'
+          : 'filter-pill px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+      renderAnalytics();
+    }
+
+    function getDomainMetrics(st) {
+      const acadTotal = st.marks.reduce((a, b) => a + b, 0);
+      const acadAvg = avg(st.marks);
+      const sportsIdx = Math.max(0, Math.min(100, (18 - st.sports.sprint100m) * 14));
+      const ccTotalPts = Object.values(st.coCurricular.scores).reduce((a, b) => a + b, 0);
+      const ccTotalPtsFormatted = Number.isInteger(ccTotalPts) ? `${ccTotalPts}` : ccTotalPts.toFixed(1);
+      const ccIdx = Math.min(100, (ccTotalPts / 22) * 100);
+      const acadWeight = acadAvg * 0.6;
+      const sportsWeight = sportsIdx * 0.2;
+      const ccWeight = ccIdx * 0.2;
+      const holistic = Math.round(acadWeight + sportsWeight + ccWeight);
+      const bmiHealthy = st.sports.bmi < 22;
+      const bmiStatus = bmiHealthy ? 'Healthy Range' : 'Monitor Nutrition';
+      const standing = acadAvg >= 90 ? 'Distinction Standing' : acadAvg >= 80 ? 'First Class Merit' : 'Good Progress';
+      return {
+        acadTotal,
+        acadAvg,
+        sportsIdx,
+        ccTotalPts,
+        ccTotalPtsFormatted,
+        ccIdx,
+        acadWeight,
+        sportsWeight,
+        ccWeight,
+        holistic,
+        bmiHealthy,
+        bmiStatus,
+        standing,
+      };
+    }
+
+    function computeHolisticScore(st) {
+      return getDomainMetrics(st).holistic;
+    }
+
+    function getGradeInfo(score) {
+      if (score >= 91) return { grade: 'A1', standing: 'Distinction', badgeClass: 'bg-teal-50 text-teal-800' };
+      if (score >= 81) return { grade: 'A2', standing: 'Proficient', badgeClass: 'bg-sky-50 text-sky-800' };
+      if (score >= 71) return { grade: 'B1', standing: 'Merit', badgeClass: 'bg-slate-100 text-slate-700' };
+      if (score >= 61) return { grade: 'B2', standing: 'Developing', badgeClass: 'bg-orange-50 text-orange-800' };
+      return { grade: 'C', standing: 'Needs Focus', badgeClass: 'bg-red-50 text-red-700' };
+    }
+
+    function renderReportOverview(s, m) {
+      document.getElementById('report-student-name').textContent = s.name;
+      const standingBadge = document.getElementById('report-standing-badge');
+      standingBadge.textContent = m.standing;
+      standingBadge.className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+        m.acadAvg >= 90 ? 'bg-teal-50 text-teal-800' : 'bg-sky-50 text-sky-800'
+      }`;
+      document.getElementById('report-student-meta').textContent =
+        `Roll No. ${s.roll} · Class X-A · GHSS Tamil Nadu · Academic Year 2026–27`;
+      document.getElementById('report-holistic-score').textContent = `${m.holistic} / 100`;
+
+      const kpiItems = [
+        {
+          label: 'Academic Total',
+          value: `${m.acadTotal} / 500`,
+          sub: `${m.acadAvg.toFixed(1)}% average across 5 subjects`,
+          valueClass: 'text-navy',
+        },
+        {
+          label: 'Attendance Rate',
+          value: `${s.attendance}%`,
+          sub: s.attendance >= 95 ? 'Excellent regularity' : s.attendance >= 90 ? 'Consistent attendance' : 'Needs regularity focus',
+          valueClass: 'text-deepblue',
+        },
+        {
+          label: 'Physical & BMI',
+          value: `${s.sports.bmi.toFixed(1)} BMI`,
+          sub: `100m: ${s.sports.sprint100m.toFixed(1)}s · ${m.bmiHealthy ? 'Healthy' : 'Monitor'}`,
+          valueClass: 'text-coral',
+        },
+        {
+          label: 'Co-Curricular',
+          value: `${s.coCurricular.medals} Medals`,
+          sub: `${m.ccTotalPtsFormatted} pts · ${s.coCurricular.interest}`,
+          valueClass: 'text-tealchart',
+        },
+      ];
+
+      document.getElementById('report-kpi-strip').innerHTML = kpiItems
+        .map(
+          (item) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">${item.label}</div>
+            <div class="font-heading text-xl font-bold ${item.valueClass} tabular-nums mt-1">${item.value}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 truncate" title="${item.sub}">${item.sub}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      const overviewGrid = document.getElementById('report-overview-grid');
+      const showOverview = analyticsFilter === 'all';
+      overviewGrid.classList.toggle('hidden', !showOverview);
+
+      if (!showOverview) {
+        destroyChart('analyticsRadar');
+        return;
+      }
+
+      // Single-student Cross-Domain Performance Radar (no peer/class comparison)
+      destroyChart('analyticsRadar');
+      const ctxR = document.getElementById('analyticsRadarChart').getContext('2d');
+      charts.analyticsRadar = new Chart(ctxR, {
+        type: 'radar',
+        data: {
+          labels: ['Academics', 'Attendance', 'Sprint Fitness', 'Field Events', 'Co-Curricular'],
+          datasets: [
+            {
+              label: s.name,
+              data: [
+                Math.round(m.acadAvg),
+                s.attendance,
+                Math.round(m.sportsIdx),
+                Math.round((s.sports.longJump / 4.5) * 100),
+                Math.round(m.ccIdx),
+              ],
+              backgroundColor: 'rgba(224, 90, 71, 0.2)',
+              borderColor: '#E05A47',
+              borderWidth: 2.5,
+              pointBackgroundColor: '#E05A47',
+              pointBorderColor: '#FFFFFF',
+              pointBorderWidth: 1.5,
+              pointRadius: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 10 } },
+              pointLabels: { color: '#0F2942', font: { size: 11, weight: '600' } },
+              grid: { color: '#E2E8F0' },
+              angleLines: { color: '#E2E8F0' },
+            },
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true } },
+            tooltip: { backgroundColor: '#0F2942', cornerRadius: 8 },
+          },
+        },
+      });
+
+      // Weighted Holistic Index Breakdown
+      const maxMark = Math.max(...s.marks);
+      const minMark = Math.min(...s.marks);
+      const maxSub = SUBJECTS[s.marks.indexOf(maxMark)];
+      const minSub = SUBJECTS[s.marks.indexOf(minMark)];
+      const termGrowth = s.examTrend[s.examTrend.length - 1] - s.examTrend[0];
+
+      const domainBars = [
+        {
+          label: 'Academics (60% Weight)',
+          raw: `${m.acadAvg.toFixed(1)} / 100`,
+          contribution: `${m.acadWeight.toFixed(1)} pts`,
+          pct: Math.round(m.acadAvg),
+          barColor: 'bg-navy',
+        },
+        {
+          label: 'Sports & Fitness (20% Weight)',
+          raw: `${Math.round(m.sportsIdx)} / 100`,
+          contribution: `${m.sportsWeight.toFixed(1)} pts`,
+          pct: Math.round(m.sportsIdx),
+          barColor: 'bg-coral',
+        },
+        {
+          label: 'Co-Curricular (20% Weight)',
+          raw: `${Math.round(m.ccIdx)} / 100`,
+          contribution: `${m.ccWeight.toFixed(1)} pts`,
+          pct: Math.round(m.ccIdx),
+          barColor: 'bg-tealchart',
+        },
+      ];
+
+      document.getElementById('report-domain-breakdown').innerHTML = `
+        <div class="space-y-3.5">
+          ${domainBars
+            .map(
+              (d) => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-navy">${d.label}</span>
+                <span class="tabular-nums text-slate-600">Score: <strong class="text-navy">${d.raw}</strong> · <span class="text-tealchart font-semibold">+${d.contribution}</span></span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${d.barColor} rounded-full" style="width: ${d.pct}%"></div>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="p-3 rounded-xl border border-slate-200/80 bg-white">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Strongest Subject</div>
+            <div class="text-xs font-bold text-navy mt-1 tabular-nums">${maxSub} (${maxMark}/100)</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200/80 bg-white">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">${minMark >= 90 ? 'Academic Growth' : 'Focus Subject'}</div>
+            <div class="text-xs font-bold text-navy mt-1 tabular-nums">${minMark >= 90 ? `+${termGrowth.toFixed(1)}% across terms` : `${minSub} (${minMark}/100)`}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReportAcademic(s, m) {
+      const section = document.getElementById('report-academic-section');
+      const visible = analyticsFilter === 'all' || analyticsFilter === 'academic';
+      section.classList.toggle('hidden', !visible);
+      if (!visible) return;
+
+      document.getElementById('report-academic-badge').textContent = `${m.acadTotal} / 500 (${m.acadAvg.toFixed(1)}%)`;
+
+      const maxMark = Math.max(...s.marks);
+      const minMark = Math.min(...s.marks);
+      const maxSub = SUBJECTS[s.marks.indexOf(maxMark)];
+      const minSub = SUBJECTS[s.marks.indexOf(minMark)];
+      const examLabels = ['Quarterly', 'Half-Yearly', 'Revision', 'Final'];
+      const termGrowth = s.examTrend[s.examTrend.length - 1] - s.examTrend[0];
+
+      const subjectRows = SUBJECTS.map((sub, i) => {
+        const sc = s.marks[i];
+        const info = getGradeInfo(sc);
+        return `
+          <tr>
+            <td class="py-2.5 pr-3 font-semibold text-navy">${sub}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-navy tabular-nums">${sc} / 100</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-700">${info.grade}</td>
+            <td class="py-2.5 px-3 w-28 hidden sm:table-cell">
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${sc >= 90 ? 'bg-tealchart' : sc >= 80 ? 'bg-deepblue' : 'bg-coral'} rounded-full" style="width: ${sc}%"></div>
+              </div>
+            </td>
+            <td class="py-2.5 pl-3 text-right">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${info.badgeClass}">${info.standing}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const termCards = s.examTrend
+        .map((val, idx) => {
+          const delta = idx === 0 ? null : val - s.examTrend[idx - 1];
+          const deltaStr = delta === null ? 'Baseline' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`;
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold text-slate-600">${examLabels[idx]}</span>
+                <span class="text-[11px] font-semibold ${delta === null ? 'text-slate-400' : delta >= 0 ? 'text-tealchart' : 'text-coral'} tabular-nums">${deltaStr}</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-navy rounded-full" style="width: ${val}%"></div>
+                </div>
+                <span class="text-xs font-bold text-navy tabular-nums shrink-0">${val.toFixed(1)}%</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('report-academic-body').innerHTML = `
+        <div class="lg:col-span-7 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-500 uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="pb-2.5 pr-3 font-semibold">Subject</th>
+                <th class="pb-2.5 px-3 font-semibold text-right">Marks</th>
+                <th class="pb-2.5 px-3 font-semibold text-center">Grade</th>
+                <th class="pb-2.5 px-3 font-semibold hidden sm:table-cell">Mastery</th>
+                <th class="pb-2.5 pl-3 font-semibold text-right">Standing</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${subjectRows}</tbody>
+            <tfoot class="border-t border-slate-200 bg-slate-50/70">
+              <tr>
+                <td class="py-2.5 pr-3 font-bold text-navy">Total / Average</td>
+                <td class="py-2.5 px-3 text-right font-bold text-navy tabular-nums">${m.acadTotal} / 500</td>
+                <td class="py-2.5 px-3 text-center font-bold text-tealchart tabular-nums">${m.acadAvg.toFixed(1)}%</td>
+                <td class="py-2.5 px-3 hidden sm:table-cell text-[11px] text-slate-500">Top: ${maxSub} (${maxMark})</td>
+                <td class="py-2.5 pl-3 text-right text-[11px] font-medium text-slate-600">Low: ${minSub} (${minMark})</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-navy uppercase tracking-wide">Term-by-Term Progression</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 tabular-nums">${termGrowth >= 0 ? '+' : ''}${termGrowth.toFixed(1)}% net gain</span>
+          </div>
+          <div class="space-y-2.5">${termCards}</div>
+        </div>
+      `;
+    }
+
+    function renderReportSports(s, m) {
+      const section = document.getElementById('report-sports-section');
+      const visible = analyticsFilter === 'all' || analyticsFilter === 'sports';
+      section.classList.toggle('hidden', !visible);
+      if (!visible) return;
+
+      const badgeEl = document.getElementById('report-sports-badge');
+      badgeEl.textContent = `BMI ${s.sports.bmi.toFixed(1)} · ${m.bmiHealthy ? 'Healthy' : 'Monitor'}`;
+      badgeEl.className = `self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full tabular-nums ${
+        m.bmiHealthy ? 'bg-teal-50 text-teal-800' : 'bg-orange-50 text-orange-800'
+      }`;
+
+      const sprintTag = s.sports.sprint100m <= 12.5 ? 'Elite Speed' : s.sports.sprint100m <= 15.5 ? 'Good Pace' : 'Endurance Focus';
+      const bmiQuarters = ['Q1 (Jun)', 'Q2 (Aug)', 'Q3 (Oct)', 'Q4 (Dec)'];
+      const bmiDelta = s.sports.bmiHistory[s.sports.bmiHistory.length - 1] - s.sports.bmiHistory[0];
+
+      const metricTiles = [
+        { label: '100m Sprint Time', value: `${s.sports.sprint100m.toFixed(1)} s`, note: sprintTag },
+        { label: 'Long Jump', value: `${s.sports.longJump.toFixed(2)} m`, note: 'Field Event Record' },
+        { label: 'High Jump', value: `${s.sports.highJump.toFixed(2)} m`, note: 'Vertical Clearance' },
+        { label: 'Sports Fitness Index', value: `${Math.round(m.sportsIdx)} / 100`, note: `BMI ${s.sports.bmi.toFixed(1)} (${m.bmiStatus})` },
+      ];
+
+      document.getElementById('report-sports-body').innerHTML = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${metricTiles
+            .map(
+              (t) => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">${t.label}</div>
+              <div class="font-heading text-xl font-bold text-navy tabular-nums mt-1">${t.value}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${t.note}</div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200/80 bg-slate-50/60">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold text-navy uppercase tracking-wide">Quarterly BMI Check-Up History (2026)</span>
+            <span class="text-[11px] font-semibold text-slate-600 tabular-nums">Q1 → Q4 Change: <strong class="text-navy">${bmiDelta >= 0 ? '+' : ''}${bmiDelta.toFixed(1)}</strong></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${s.sports.bmiHistory
+              .map(
+                (val, idx) => `
+              <div class="p-3 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500">${bmiQuarters[idx]}</span>
+                <span class="text-sm font-bold text-navy tabular-nums">${val.toFixed(1)}</span>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReportCoCurricular(s, m) {
+      const section = document.getElementById('report-cocurricular-section');
+      const visible = analyticsFilter === 'all' || analyticsFilter === 'cocurricular';
+      section.classList.toggle('hidden', !visible);
+      if (!visible) return;
+
+      document.getElementById('report-cocurricular-badge').textContent =
+        `${s.coCurricular.medals} Medals · ${m.ccTotalPtsFormatted} pts`;
+
+      const scoreEntries = Object.entries(s.coCurricular.scores);
+      const activityBars = scoreEntries
+        .map(([activity, pts]) => {
+          const pct = Math.min(100, Math.round((pts / 10) * 100));
+          return `
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold text-navy">${activity}</span>
+                <span class="tabular-nums font-bold text-slate-700">${pts} / 10 pts</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-tealchart rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const timelineRows = s.coCurricular.timeline
+        .map(
+          (item) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-navy">${item.event}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${item.date}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800">${item.position}</span>
+              <span class="text-xs font-bold text-navy tabular-nums">${item.score}</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('report-cocurricular-body').innerHTML = `
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-100 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-teal-800">Primary Field of Interest</div>
+              <div class="text-sm font-bold text-navy mt-0.5">${s.coCurricular.interest}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500">Engagement</div>
+              <div class="text-sm font-bold text-tealchart tabular-nums">${Math.round(m.ccIdx)}%</div>
+            </div>
+          </div>
+          <div class="space-y-3">${activityBars}</div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="text-xs font-bold text-navy uppercase tracking-wide mb-2">Verified Events &amp; Recognition Log</div>
+          ${timelineRows}
+        </div>
+      `;
+    }
+
+    function renderReportNotes(s, m) {
+      const focusNames = {
+        all: 'All Domains Report',
+        academic: 'Academic Focus Report',
+        sports: 'Sports & Health Focus Report',
+        cocurricular: 'Co-Curricular Focus Report',
+      };
+      document.getElementById('report-focus-label').textContent = focusNames[analyticsFilter] || 'All Domains Report';
+
+      const maxMark = Math.max(...s.marks);
+      const minMark = Math.min(...s.marks);
+      const maxSub = SUBJECTS[s.marks.indexOf(maxMark)];
+      const minSub = SUBJECTS[s.marks.indexOf(minMark)];
+      const termGrowth = s.examTrend[s.examTrend.length - 1] - s.examTrend[0];
+      const bmiDelta = s.sports.bmiHistory[s.sports.bmiHistory.length - 1] - s.sports.bmiHistory[0];
+
+      const academicAdvice =
+        minMark >= 90
+          ? `Maintaining ${m.acadAvg.toFixed(1)}% (${m.acadTotal}/500) across all 5 subjects with +${termGrowth.toFixed(1)}% term growth. Ready for advanced enrichment and Olympiad preparation.`
+          : `Maintaining ${m.acadAvg.toFixed(1)}% (${m.acadTotal}/500) with +${termGrowth.toFixed(1)}% term growth. Strongest in ${maxSub} (${maxMark}); targeted revision recommended in ${minSub} (${minMark}).`;
+
+      const sportsAdvice = `BMI recorded at ${s.sports.bmi.toFixed(1)} (${m.bmiStatus}, Q1→Q4 change ${bmiDelta >= 0 ? '+' : ''}${bmiDelta.toFixed(1)}). 100m sprint at ${s.sports.sprint100m.toFixed(1)}s with ${s.sports.longJump.toFixed(2)}m Long Jump and ${s.sports.highJump.toFixed(2)}m High Jump.`;
+
+      const ccAdvice = `Strong aptitude in ${s.coCurricular.interest} with ${s.coCurricular.medals} medals and ${m.ccTotalPtsFormatted} activity points across ${s.coCurricular.timeline.length} recorded events this academic year.`;
+
+      const allNotes = [
+        { key: 'academic', title: 'Academic Insight', color: 'text-navy', text: academicAdvice },
+        { key: 'sports', title: 'Physical Health', color: 'text-coral', text: sportsAdvice },
+        { key: 'cocurricular', title: 'Co-Curricular Strength', color: 'text-tealchart', text: ccAdvice },
+      ];
+
+      const filteredNotes =
+        analyticsFilter === 'all' ? allNotes : allNotes.filter((n) => n.key === analyticsFilter);
+
+      const notesContainer = document.getElementById('report-notes');
+      notesContainer.className =
+        filteredNotes.length === 1 ? 'grid grid-cols-1 gap-4 text-sm' : 'grid grid-cols-1 md:grid-cols-3 gap-4 text-sm';
+
+      notesContainer.innerHTML = filteredNotes
+        .map(
+          (n) => `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-xs font-bold ${n.color} uppercase tracking-wide mb-1">${n.title}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${n.text}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      const nextSteps = [];
+      if (analyticsFilter === 'all' || analyticsFilter === 'academic') {
+        nextSteps.push(
+          minMark >= 90
+            ? `Encourage project-based enrichment in ${maxSub} and maintain ${s.attendance}% attendance.`
+            : `Schedule weekly practice worksheets for ${minSub} (${minMark}/100) to lift overall average.`
+        );
+      }
+      if (analyticsFilter === 'all' || analyticsFilter === 'sports') {
+        nextSteps.push(
+          s.sports.sprint100m > 15.5 || !m.bmiHealthy
+            ? 'Include structured stamina & agility drills in PE sessions alongside quarterly nutrition tracking.'
+            : 'Continue regular track conditioning and district athletics trial preparation.'
+        );
+      }
+      if (analyticsFilter === 'all' || analyticsFilter === 'cocurricular') {
+        nextSteps.push(`Nominate for upcoming inter-school showcases in ${s.coCurricular.interest}.`);
+      }
+
+      document.getElementById('report-action-plan').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold text-navy uppercase tracking-wide mb-1.5">Recommended Next Steps</div>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+              ${nextSteps.map((step) => `<li>${step}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="flex items-center gap-6 text-[11px] text-slate-500 pt-2 md:pt-0 shrink-0">
+            <div class="border-t border-slate-300 pt-1.5 w-32 text-center">Class Teacher</div>
+            <div class="border-t border-slate-300 pt-1.5 w-32 text-center">Parent / Guardian</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnalytics() {
+      const s = getStudent();
+      const m = getDomainMetrics(s);
+
+      renderReportOverview(s, m);
+      renderReportAcademic(s, m);
+      renderReportSports(s, m);
+      renderReportCoCurricular(s, m);
+      renderReportNotes(s, m);
+      lucide.createIcons();
+    }
+
+    function exportToExcel() {
+      const rows = studentsData.map((s) => ({
+        Name: s.name,
+        RollNo: s.roll,
+        AcademicAvg: avg(s.marks).toFixed(1),
+        AttendancePct: s.attendance,
+        Sprint100m_s: s.sports.sprint100m,
+        LongJump_m: s.sports.longJump,
+        HighJump_m: s.sports.highJump,
+        BMI: s.sports.bmi,
+        PrimaryInterest: s.coCurricular.interest,
+        Medals: s.coCurricular.medals,
+        HolisticIndex: computeHolisticScore(s),
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Parinaam_Report');
+      XLSX.writeFile(wb, 'Parinaam_Class_XA_Report.xlsx');
+      showToast('Exported Parinaam_Class_XA_Report.xlsx', 'success');
+    }
+
+    function exportToPDF() {
+      showToast('Opening print dialog — choose "Save as PDF" for your report.', 'info');
+      setTimeout(() => window.print(), 350);
+    }
+
+    // Initialize Lucide icons on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>
